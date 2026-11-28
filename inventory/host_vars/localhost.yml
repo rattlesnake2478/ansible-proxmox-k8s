@@ -1,0 +1,6 @@
+pve_api_host: server
+pve_api_user: ansible@pve
+pve_api_token_id: ansible@pve!admin
+vault_pve_token_secret: ~secret~
+
+pve_node: server

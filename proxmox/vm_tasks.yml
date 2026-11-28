@@ -1,0 +1,39 @@
+- name: Create proxmox VM
+  community.proxmox.proxmox_kvm:
+    api_host: "{{ pve_api_host }}"
+    api_user: "{{ pve_api_user }}"
+    api_token_id: "{{ pve_api_token_id }}"
+    api_token_secret: "{{ vault_pve_token_secret }}"
+    node: "{{ pve_node }}"
+    validate_certs: false
+
+    clone: "{{ templatename }}"
+    newid: "{{ vmdata.vmid }}"
+    name: "{{ vmdata.name }}"
+    full: true
+    storage: "local-lvm"
+
+    state: present
+  delegate_to: localhost    
+
+- name: Update VM settings
+  community.proxmox.proxmox_kvm:
+    api_host: "{{ pve_api_host }}"
+    api_user: "{{ pve_api_user }}"
+    api_token_id: "{{ pve_api_token_id }}"
+    api_token_secret: "{{ vault_pve_token_secret }}"
+    node: "{{ pve_node }}"
+    validate_certs: false 
+
+    name: "{{ vmdata.name }}"
+    vmid: "{{ vmdata.vmid }}"
+    memory: "{{ vmdata.memory }}"
+    cores: "{{ vmdata.cores }}"  
+
+    ciuser: debian
+    sshkeys: "{{ sshkeys }}"
+    ipconfig:
+      ipconfig0: "ip={{ vmdata.ip }}/24,gw={{ gateway }}"
+    nameservers: "{{ gateway }}"
+    update: true 
+  delegate_to: localhost  

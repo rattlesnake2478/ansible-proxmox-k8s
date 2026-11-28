@@ -1,0 +1,16 @@
+k8s_vms:
+  - name: "k8s-master"
+    vmid: 200
+    cores: 2
+    memory: 4096
+    ip: 192.168.1.100
+  - name: "k8s-worker1"
+    vmid: 201
+    cores: 2
+    memory: 4096
+    ip: 192.168.1.101
+  - name: "k8s-worker2"
+    vmid: 202
+    cores: 2
+    memory: 4096
+    ip: 192.168.1.102

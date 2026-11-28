@@ -1,0 +1,6 @@
+gateway: 192.168.1.1
+netbridge: vmbr0
+sshkeys: ~key~
+
+templatevmid: 9000
+templatename: debian-13-cloud-template  

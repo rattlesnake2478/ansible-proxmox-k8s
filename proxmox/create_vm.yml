@@ -1,0 +1,11 @@
+- name: Create k8s nodes
+  hosts: localhost
+  vars_files:
+    - vm_lists.yml
+  tasks:
+    - name: Setup VM
+      include_tasks:
+        file: vm_tasks.yml
+      loop: "{{ k8s_vms }}"
+      loop_control:
+        loop_var: vmdata
